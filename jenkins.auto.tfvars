@@ -2,8 +2,7 @@ aws_region  = "us-east-1"
 project     = "roboshop"
 environment = "dev"
 
-key_name   = "jenkinsKeyPair"
-my_ip_cidr = "0.0.0.0/0"
+key_name = "jenkinsKeyPair"
 
 jenkins_dns_name = "jenkins.optimusprime.uno"
 
