@@ -7,7 +7,7 @@ data "terraform_remote_state" "roboshop_vpc" {
   backend = "s3"
 
   config = {
-    bucket = "roboshop-tf-state-optimusprime"
+    bucket = "roboshop-tf-state-072128243585"
     key    = "roboshop/dev/bootstrap/vpc/terraform.tfstate"
     region = "ap-southeast-2"
   }
