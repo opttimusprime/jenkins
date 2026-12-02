@@ -9,7 +9,7 @@ data "terraform_remote_state" "roboshop_vpc" {
   config = {
     bucket = "roboshop-tf-state-optimusprime"
     key    = "roboshop/dev/bootstrap/vpc/terraform.tfstate"
-    region = "us-east-1"
+    region = "ap-southeast-2"
   }
 }
 
