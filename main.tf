@@ -8,14 +8,29 @@ resource "aws_security_group" "jenkins_controller" {
   description = "Jenkins controller security group"
   vpc_id      = data.terraform_remote_state.roboshop_vpc.outputs.vpc_id
 
+  # Jenkins UI access from laptop
   ingress {
-    description = "Jenkins UI from my IP"
+    description = "Jenkins UI from my laptop"
     from_port   = 8080
     to_port     = 8080
     protocol    = "tcp"
-    cidr_blocks = [var.my_ip_cidr]
+    cidr_blocks = [
+      data.terraform_remote_state.roboshop_vpc.outputs.my_public_ip
+    ]
   }
 
+  # SSH access from laptop
+  ingress {
+    description = "SSH from my laptop"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = [
+      data.terraform_remote_state.roboshop_vpc.outputs.my_public_ip
+    ]
+  }
+
+  # Allow all outbound traffic
   egress {
     description = "Allow outbound traffic"
     from_port   = 0
