@@ -1,5 +1,5 @@
-bucket       = "roboshop-tf-state-optimusprime"
+bucket       = "roboshop-tf-state-072128243585"
 key          = "jenkins/terraform.tfstate"
-region       = "us-east-1"
+region       = "ap-southeast-2"
 encrypt      = true
 use_lockfile = true
