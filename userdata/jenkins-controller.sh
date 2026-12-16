@@ -106,6 +106,26 @@ EOF
 fi
 
 # ---------------------------------------------
+# Configure disk-backed temporary storage
+# for Trivy image scanning
+# ---------------------------------------------
+
+mkdir -p /var/lib/jenkins/trivy-tmp
+
+chown jenkins:jenkins /var/lib/jenkins/trivy-tmp
+
+chmod 700 /var/lib/jenkins/trivy-tmp
+
+mkdir -p /etc/systemd/system/jenkins.service.d
+
+cat > /etc/systemd/system/jenkins.service.d/trivy-tmp.conf <<'EOF'
+[Service]
+Environment="TMPDIR=/var/lib/jenkins/trivy-tmp"
+EOF
+
+systemctl daemon-reload
+
+# ---------------------------------------------
 # Prepare Jenkins workspace
 # ---------------------------------------------
 
@@ -131,5 +151,18 @@ helm version --short
 trivy --version
 
 runuser -u jenkins -- bash -c 'cd /var/lib/jenkins && trivy --version'
+
+# ---------------------------------------------
+# Verify Jenkins temporary storage
+# ---------------------------------------------
+
+ls -ld /var/lib/jenkins/trivy-tmp
+
+df -h /var/lib/jenkins/trivy-tmp
+
+JENKINS_PID=$(systemctl show jenkins --property=MainPID --value)
+
+tr '\0' '\n' < "/proc/$JENKINS_PID/environ" | \
+    grep -Fx 'TMPDIR=/var/lib/jenkins/trivy-tmp'
 
 echo "Jenkins controller installation completed."
