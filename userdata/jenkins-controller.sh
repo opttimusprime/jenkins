@@ -130,6 +130,6 @@ kubectl version --client
 helm version --short
 trivy --version
 
-runuser -u jenkins -- trivy --version
+runuser -u jenkins -- bash -c 'cd /var/lib/jenkins && trivy --version'
 
 echo "Jenkins controller installation completed."
